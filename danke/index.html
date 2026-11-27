@@ -1,45 +1,49 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    
-    <!-- *** SEO: NO-INDEX – Seite nicht in Suchergebnissen *** -->
-    <meta name="robots" content="noindex, nofollow">
-    <meta name="googlebot" content="noindex, nofollow">
-    
-    <!-- *** Titel (nur für Browser-Tab) *** -->
-    <title>Vielen Dank! – ProEnergie</title>
-    
-    <!-- Canonical nur intern, damit keine Duplicate-Probleme entstehen -->
-    <link rel="canonical" href="https://proenergie-versorgungstechnik.de/danke/">
+<meta charset="UTF-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport">
 
-    <!-- ========== FAVICONS ========== -->
-    <link rel="icon" type="image/png" sizes="512x512" href="/favicon/favicon-512.png">
-    <link rel="icon" type="image/png" sizes="256x256" href="/favicon/favicon-256.png">
-    <link rel="icon" type="image/png" sizes="128x128" href="/favicon/favicon-128.png">
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon/favicon-64.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16.png">
-    
-    <!-- Apple Touch Icon für iOS -->
-    <link rel="apple-touch-icon" sizes="512x512" href="/favicon/favicon-512.png">
-    <link rel="apple-touch-icon" sizes="256x256" href="/favicon/favicon-256.png">
-    <link rel="apple-touch-icon" sizes="128x128" href="/favicon/favicon-128.png">
-    
-    <link rel="shortcut icon" href="/favicon/favicon-32.png">
-    
-    <!-- Android Chrome / PWA -->
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#031F5C">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
 
-    <!-- Scripts & Styles -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
-    
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+
+<script src="/preopen.js"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="/style.css" rel="stylesheet">
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+
+<title>Vielen Dank! – ProEnergie</title>
+<link href="https://proenergie-versorgungstechnik.de/danke/" rel="canonical">
+<meta content="Vielen Dank! – ProEnergie" property="og:title">
+<meta content="website" property="og:type">
+<meta content="https://proenergie-versorgungstechnik.de/danke/" property="og:url">
+<meta content="https://proenergie-versorgungstechnik.de/bilder/logo_projekt-512.webp" property="og:image">
+<meta content="DE-SN" name="geo.region">
+<meta content="Penig" name="geo.placename">
+<meta content="50.9333;12.7000" name="geo.position">
+<meta content="50.9333, 12.7000" name="ICBM">
+
+<link href="/favicon/favicon-512.png" rel="icon" sizes="512x512" type="image/png">
+<link href="/favicon/favicon-256.png" rel="icon" sizes="256x256" type="image/png">
+<link href="/favicon/favicon-128.png" rel="icon" sizes="128x128" type="image/png">
+<link href="/favicon/favicon-64.png" rel="icon" sizes="64x64" type="image/png">
+<link href="/favicon/favicon-32.png" rel="icon" sizes="32x32" type="image/png">
+<link href="/favicon/favicon-16.png" rel="icon" sizes="16x16" type="image/png">
+<link href="/favicon/favicon-512.png" rel="apple-touch-icon" sizes="512x512">
+<link href="/favicon/favicon-256.png" rel="apple-touch-icon" sizes="256x256">
+<link href="/favicon/favicon-128.png" rel="apple-touch-icon" sizes="128x128">
+<link href="/favicon/favicon-32.png" rel="shortcut icon">
+<link href="/site.webmanifest" rel="manifest">
+<meta content="#031F5C" name="theme-color">
+<meta content="yes" name="apple-mobile-web-app-capable">
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style">
+
+<link as="image" fetchpriority="high" href="/bilder/logo_projekt-512.webp" rel="preload">
 <style>
     :root {
       --primary: #031F5C;
@@ -54,128 +58,66 @@
       --text-base: #1e2535;
       --text-heading: #031F5C;
     }
-    html.dark {
-      --bg-page: #080e1f;
-      --text-base: #c8d5ee;
-      --text-heading: #6BA242;
-    }
-
     body {
       font-family: 'DM Sans', sans-serif;
       background-color: var(--bg-page);
       color: var(--text-base);
       min-height: 100vh;
       display: flex;
-      align-items: center;
-      justify-content: center;
+      flex-direction: column;
       overflow-x: hidden;
       margin: 0;
-      padding: 2rem;
     }
-
-    /* Confetti Container */
+    .danke-main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      position: relative;
+    }
     .confetti-container {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 10;
-      overflow: hidden;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 10; overflow: hidden;
     }
-
     .confetti {
-      position: absolute;
-      width: 10px;
-      height: 10px;
-      background: #72CD14;
-      opacity: 0;
-      border-radius: 50%;
+      position: absolute; width: 10px; height: 10px;
+      background: #72CD14; opacity: 0; border-radius: 50%;
       animation: confetti-fall 3s ease-out forwards;
     }
-    .confetti:nth-child(odd) {
-      background: #1249B4;
-      width: 8px;
-      height: 8px;
-    }
-    .confetti:nth-child(3n) {
-      background: #6BA242;
-      width: 6px;
-      height: 6px;
-    }
+    .confetti:nth-child(odd) { background: #1249B4; width: 8px; height: 8px; }
+    .confetti:nth-child(3n) { background: #6BA242; width: 6px; height: 6px; }
     @keyframes confetti-fall {
-      0% {
-        transform: translateY(-100px) rotate(0deg);
-        opacity: 1;
-      }
-      100% {
-        transform: translateY(100vh) rotate(720deg);
-        opacity: 0;
-      }
+      0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
     }
-
-    /* Steam Animation */
     .steam {
-      position: absolute;
-      width: 20px;
-      height: 60px;
+      position: absolute; width: 20px; height: 60px;
       background: linear-gradient(to top, rgba(255,255,255,0.1), transparent);
-      border-radius: 50%;
-      filter: blur(5px);
-      animation: steam-rise 2s ease-out infinite;
-      opacity: 0;
+      border-radius: 50%; filter: blur(5px);
+      animation: steam-rise 2s ease-out infinite; opacity: 0;
     }
     @keyframes steam-rise {
-      0% {
-        transform: translateY(0) scale(1);
-        opacity: 0.8;
-      }
-      100% {
-        transform: translateY(-40px) scale(1.5);
-        opacity: 0;
-      }
+      0% { transform: translateY(0) scale(1); opacity: 0.8; }
+      100% { transform: translateY(-40px) scale(1.5); opacity: 0; }
     }
-
-    /* Checkmark Animation */
     .checkmark-circle {
-      stroke-dasharray: 166;
-      stroke-dashoffset: 166;
-      stroke-width: 2;
-      stroke-miterlimit: 10;
-      stroke: var(--secondary);
-      fill: none;
+      stroke-dasharray: 166; stroke-dashoffset: 166; stroke-width: 2;
+      stroke-miterlimit: 10; stroke: var(--secondary); fill: none;
       animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
     }
     .checkmark-check {
-      transform-origin: 50% 50%;
-      stroke-dasharray: 48;
-      stroke-dashoffset: 48;
-      stroke: var(--secondary);
-      stroke-width: 3;
-      stroke-linecap: round;
+      transform-origin: 50% 50%; stroke-dasharray: 48; stroke-dashoffset: 48;
+      stroke: var(--secondary); stroke-width: 3; stroke-linecap: round;
       animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
     }
-    @keyframes stroke {
-      100% {
-        stroke-dashoffset: 0;
-      }
-    }
-
-    /* Fade-in Animation */
+    @keyframes stroke { 100% { stroke-dashoffset: 0; } }
     .fade-in {
-      opacity: 0;
-      transform: translateY(20px);
+      opacity: 0; transform: translateY(20px);
       animation: fadeIn 0.8s ease-out forwards;
     }
-    @keyframes fadeIn {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* Button Hover */
+    @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
     .back-button {
       transition: all 0.3s ease;
       background: linear-gradient(90deg, var(--primary), var(--primary-mid));
@@ -184,80 +126,100 @@
       transform: translateY(-2px);
       box-shadow: 0 8px 24px rgba(3, 31, 92, 0.45);
     }
-    html.dark .back-button {
-      background: linear-gradient(90deg, #6BA242, #72CD14);
-    }
-    html.dark .back-button:hover {
-      box-shadow: 0 8px 24px rgba(107, 162, 66, 0.45);
-    }
   </style>
 </head>
 <body>
-  <!-- Confetti Background -->
-  <div class="confetti-container" id="confetti"></div>
-
-  <!-- Main Content -->
-  <div class="text-center max-w-2xl mx-auto fade-in">
-    <!-- Steam Elements (Druckluft-Theme) -->
-    <div class="steam" style="left: 30%; top: 20%; animation-delay: 0s;"></div>
-    <div class="steam" style="left: 50%; top: 25%; animation-delay: 0.5s;"></div>
-    <div class="steam" style="left: 70%; top: 20%; animation-delay: 1s;"></div>
-
-    <!-- Checkmark Animation -->
-    <div class="mb-8">
-      <svg width="120" height="120" viewBox="0 0 52 52" class="mx-auto fade-in" style="animation-delay: 0.2s;">
-        <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
-        <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
-      </svg>
-    </div>
-
-    <!-- Thank You Text -->
-    <h1 class="text-4xl md:text-5xl font-bold mb-4 fade-in" style="color: var(--text-heading); animation-delay: 0.4s;">
-      Vielen Dank für Ihre Anfrage!
-    </h1>
-    <p class="text-lg md:text-xl mb-8 fade-in" style="color: var(--text-muted); animation-delay: 0.6s;">
-      Wir haben Ihre Nachricht erhalten und melden uns schnellstmöglich bei Ihnen.
-    </p>
-
-    <!-- Back Button -->
-    <a href="/" class="back-button text-white px-8 py-3.5 text-base font-semibold inline-flex items-center gap-2.5 shadow-lg fade-in" style="animation-delay: 0.8s;">
-      <i class="fas fa-arrow-left text-sm"></i>
-      Zurück zur Startseite
+<header class="w-full">
+  <div class="site-container flex justify-between items-center h-full gap-8">
+    <a class="logo-wrapper group" href="/">
+      <div class="logo-img-box">
+        <img
+          alt="ProEnergie Logo"
+          decoding="async"
+          fetchpriority="high"
+          height="46"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          sizes="(max-width: 768px) 46px, 46px"
+          src="/bilder/logo_projekt-512.webp"
+          srcset="/bilder/logo_projekt-16.webp 16w, /bilder/logo_projekt-32.webp 32w, /bilder/logo_projekt-64.webp 64w, /bilder/logo_projekt-128.webp 128w, /bilder/logo_projekt-256.webp 256w, /bilder/logo_projekt-512.webp 512w"
+          width="46">
+        <svg class="logo-svg-fallback" style="display:none" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15 3 L27 10 L27 20 L15 27 L3 20 L3 10 Z" fill="rgba(114,205,20,0.15)" stroke="#72CD14" stroke-width="1.5"/>
+          <path d="M15 8 L15 22 M10 13 L15 8 L20 13" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="logo-text-block">
+        <span class="logo-brand"><span class="pro">Pro</span><span class="energie">Energie</span></span>
+        <span class="logo-sub">— Versorgungstechnik —</span>
+      </div>
     </a>
+    <div class="flex items-center gap-3 flex-shrink-0">
+      <a class="cta-button text-white px-5 py-2.5 text-sm font-semibold shadow-md inline-flex items-center gap-2" href="/">
+        <i class="fas fa-arrow-left text-xs"></i>
+        <span>Zur Startseite</span>
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="confetti-container" id="confetti"></div>
+  <div class="danke-main">
+    <div class="text-center max-w-2xl mx-auto fade-in">
+      <div class="steam" style="left: 30%; top: 20%; animation-delay: 0s;"></div>
+      <div class="steam" style="left: 50%; top: 25%; animation-delay: 0.5s;"></div>
+      <div class="steam" style="left: 70%; top: 20%; animation-delay: 1s;"></div>
+
+      <div class="mb-8">
+        <svg width="120" height="120" viewBox="0 0 52 52" class="mx-auto fade-in" style="animation-delay: 0.2s;">
+          <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+          <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+        </svg>
+      </div>
+
+      <h1 class="text-4xl md:text-5xl font-bold mb-4 fade-in" style="color: var(--text-heading); animation-delay: 0.4s;">
+        Vielen Dank für Ihre Anfrage!
+      </h1>
+      <p class="text-lg md:text-xl mb-8 fade-in" style="color: var(--text-muted, #1e2535); animation-delay: 0.6s;">
+        Wir haben Ihre Nachricht erhalten und melden uns schnellstmöglich bei Ihnen.
+      </p>
+
+      <a href="/" class="back-button text-white px-8 py-3.5 text-base font-semibold inline-flex items-center gap-2.5 shadow-lg fade-in" style="animation-delay: 0.8s;">
+        <i class="fas fa-arrow-left text-sm"></i>
+        Zurück zur Startseite
+      </a>
+    </div>
   </div>
 
-  <script>
-    // Generate Confetti
-    function createConfetti() {
-      const container = document.getElementById('confetti');
-      const colors = ['#72CD14', '#1249B4', '#6BA242', '#ffffff'];
-      for (let i = 0; i < 100; i++) {
-        const confetti = document.createElement('div');
-        confetti.classList.add('confetti');
-        confetti.style.left = Math.random() * 100 + '%';
-        confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
-        confetti.style.animationDelay = Math.random() * 2 + 's';
-        confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
-        container.appendChild(confetti);
-      }
+<footer>
+  <div class="site-container footer-inner lean">
+    <div class="footer-bottom">
+      <p>© 2026 ProEnergie – Alle Rechte vorbehalten</p>
+      <nav aria-label="Rechtliches">
+        <a class="footer-link" href="/impressum/">Impressum</a>
+        <a class="footer-link" href="/datenschutz/">Datenschutz</a>
+        <a class="footer-link" href="/">Startseite</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+  <script src="/main.js"></script>
+<script>
+  function createConfetti() {
+    const container = document.getElementById('confetti');
+    const colors = ['#72CD14', '#1249B4', '#6BA242', '#ffffff'];
+    for (let i = 0; i < 100; i++) {
+      const confetti = document.createElement('div');
+      confetti.classList.add('confetti');
+      confetti.style.left = Math.random() * 100 + '%';
+      confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+      confetti.style.animationDelay = Math.random() * 2 + 's';
+      confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+      container.appendChild(confetti);
     }
-
-    // Trigger animations on load
-    window.addEventListener('load', () => {
-      createConfetti();
-      // Remove confetti after animation
-      setTimeout(() => {
-        document.getElementById('confetti').innerHTML = '';
-      }, 5000);
-    });
-
-    // Dark Mode Sync (falls nötig)
-    document.addEventListener('DOMContentLoaded', () => {
-      const theme = localStorage.getItem('proenergie-theme') || 'light';
-      if (theme === 'dark') {
-        document.documentElement.classList.add('dark');
-      }
-    });
-  </script>
+  }
+  window.addEventListener('load', () => {
+    createConfetti();
+    setTimeout(() => { document.getElementById('confetti').innerHTML = ''; }, 5000);
+  });
+</script>
 </body>
 </html>

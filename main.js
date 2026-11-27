@@ -16,7 +16,7 @@
       timeoutMs: 2500,
     }
   };
-  const SUBMENU_IDS = ['leistungen', 'druckluft-effizienz'];
+  const SUBMENU_IDS = ['leistungen', 'druckluft-effizienz', 'referenzen'];
   const MENU_KEY = 'menu';
   const STATE_KEYS = [...SUBMENU_IDS, MENU_KEY];
   // WICHTIG: Laut Sitemap ist die Startseite ausschließlich unter "/" erreichbar,
@@ -190,7 +190,7 @@
     const params = getHashParams();
     const hasAnyParam = [...params.keys()].length > 0;
     if (!hasAnyParam) {
-      const isMobile = window.matchMedia('(pointer: coarse), (hover: none), (max-width: 1279px)').matches;
+      const isMobile = window.matchMedia('(pointer: coarse), (hover: none), (max-width: 1099px)').matches;
       if (isMobile) {
         SUBMENU_IDS.forEach(id => setSubmenuState(id, true));
         updateHashFromDOM();
@@ -272,7 +272,7 @@
       DOM.mobileBtn.setAttribute('aria-controls', 'mobile-menu');
       DOM.mobileBtn.setAttribute('aria-expanded', 'false');
       DOM.mobileBtn.addEventListener('click', () => {
-        DOM.mobileMenu.classList.contains('active')? closeMobileMenu() : openMobileMenu();
+        DOM.mobileMenu.classList.contains('active') ? closeMobileMenu() : openMobileMenu();
       });
     }
     if (DOM.blurOverlay) DOM.blurOverlay.addEventListener('click', () => closeMobileMenu());
@@ -302,17 +302,14 @@
       }
       if (!key || STATE_KEYS.includes(key)) return;
       const isMenuOpen = DOM.mobileMenu?.classList.contains('active');
-      const targetIsIndex = targetUrl? isIndexPage(targetUrl.pathname) : false;
+      const targetIsIndex = targetUrl ? isIndexPage(targetUrl.pathname) : false;
       const currentIsIndex = isIndexPage();
 
-      if (targetIsIndex &&!currentIsIndex) {
+      if (targetIsIndex && !currentIsIndex) {
         e.preventDefault();
         e.stopPropagation();
-        if (isMenuOpen) closeMobileMenu({ restoreScroll: false, updateHash: false });
+        if (isMenuOpen) closeMobileMenu({ updateHash: false });
         sessionStorage.setItem('jumpTo', key);
-        // WICHTIG: nicht hart auf "/" verlinken, sondern den tatsächlichen Pfad
-        // des geklickten Links übernehmen (z.B. "/index.html"), falls die
-        // Startseite ohne abschließenden "/" referenziert wird.
         window.location.href = `${targetUrl.pathname}${targetUrl.search}#${key}=1`;
         return;
       }
@@ -324,12 +321,10 @@
         p.set(key, '1');
         setHashParams(p);
         jumpToId(key);
-        // NEU: einmalig genutzten Sprung-Key (z.B. "anfrage") direkt danach
-        // wieder aus dem Hash entfernen, statt ihn dauerhaft "kleben" zu lassen.
         clearOneOffKeys([key]);
       };
       if (isMenuOpen) {
-        closeMobileMenu({ restoreScroll: false, updateHash: false });
+        closeMobileMenu({ updateHash: false });
         requestAnimationFrame(() => requestAnimationFrame(() => doJump()));
       } else {
         doJump();
@@ -460,11 +455,123 @@
       }, true);
     });
   }
+
+  // ===== Mobile-Akkordeons: Kacheln/Listen eingeklappt, Überblick zuerst =====
+  function initAccordions() {
+    const mq = window.matchMedia('(max-width: 767px)');
+    let uid = 0;
+    const mobileHeads = [];
+
+    function setOpen(root, open) {
+      root.classList.toggle('is-open', open);
+      const head = root.querySelector('.acc-head');
+      if (head) head.setAttribute('aria-expanded', String(open));
+    }
+
+    function make(root, heading, nodes) {
+      if (!heading || !nodes.length || root.dataset.accReady) return;
+      root.dataset.accReady = '1';
+      const id = 'acc-body-' + (++uid);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'acc-head';
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-controls', id);
+      const label = document.createElement('span');
+      label.className = 'acc-label';
+      label.innerHTML = heading.innerHTML;
+      const chev = document.createElement('span');
+      chev.className = 'acc-chev';
+      chev.setAttribute('aria-hidden', 'true');
+      btn.append(label, chev);
+      heading.textContent = '';
+      heading.appendChild(btn);
+      const body = document.createElement('div');
+      body.className = 'acc-body';
+      body.id = id;
+      const inner = document.createElement('div');
+      inner.className = 'acc-inner';
+      nodes.forEach((n) => inner.appendChild(n));
+      body.appendChild(inner);
+      heading.insertAdjacentElement('afterend', body);
+      root.classList.add('acc', 'acc--mobile');
+      root.addEventListener('click', (e) => {
+        if (!mq.matches || e.target.closest('.acc-body a, .acc-body button, .link-arrow')) return;
+        if (e.target.closest('.acc-body') && !e.target.closest('.acc-head')) return;
+        if (!e.target.closest('.acc-head') && e.target.closest('a, button')) return;
+        setOpen(root, !root.classList.contains('is-open'));
+      });
+      mobileHeads.push(btn);
+    }
+
+    document.querySelectorAll('.why-card').forEach((card) => {
+      const h = card.querySelector('h4');
+      make(card, h, h ? [...card.children].filter((c) => c !== h) : []);
+    });
+
+    document.querySelectorAll('.process-step .step-content').forEach((c) => {
+      const h = c.querySelector('h4');
+      make(c, h, h ? [...c.children].filter((x) => x !== h) : []);
+    });
+
+    document.querySelectorAll('.leistungen-item').forEach((item) => {
+      const h = item.querySelector('.text-col .section-h2');
+      const nodes = [...item.querySelectorAll('.text-col > .text-collapse, .text-col > .link-arrow')];
+      make(item, h, nodes);
+    });
+
+    document.querySelectorAll('.prose-intro').forEach((prose) => {
+      if (prose.dataset.clampReady) return;
+      prose.dataset.clampReady = '1';
+      const wrap = document.createElement('div');
+      wrap.className = 'clamp-inner';
+      while (prose.firstChild) wrap.appendChild(prose.firstChild);
+      prose.appendChild(wrap);
+      const more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'read-more';
+      more.innerHTML = '<span>Weiterlesen</span><span class="acc-chev" aria-hidden="true"></span>';
+      more.setAttribute('aria-expanded', 'false');
+      prose.appendChild(more);
+      prose.classList.add('is-clamp');
+      more.addEventListener('click', () => {
+        const open = !prose.classList.contains('is-open');
+        prose.classList.toggle('is-open', open);
+        wrap.style.maxHeight = open ? wrap.scrollHeight + 'px' : '';
+        more.querySelector('span').textContent = open ? 'Weniger anzeigen' : 'Weiterlesen';
+        more.setAttribute('aria-expanded', String(open));
+      });
+    });
+
+    document.querySelectorAll('[data-acc]').forEach((root) => {
+      const head = root.querySelector('.acc-head');
+      if (!head || head.dataset.bound) return;
+      head.dataset.bound = '1';
+      head.addEventListener('click', () => setOpen(root, !root.classList.contains('is-open')));
+    });
+
+    const sync = () => {
+      mobileHeads.forEach((b) => { b.disabled = !mq.matches; });
+    };
+    sync();
+    if (mq.addEventListener) mq.addEventListener('change', sync);
+    else mq.addListener(sync);
+  }
+
+  function initHeaderScroll() {
+    const header = document.querySelector('header');
+    if (!header) return;
+    const update = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  }
   document.addEventListener('DOMContentLoaded', () => {
+    initHeaderScroll();
     initMobileMenu();
     initScrollLinks();
     initLogoJump();
     initAllCollapses();
+    initAccordions();
     initFooterLogo();
     enforceLightAndCleanURL();
     cleanHashForNonIndexPage();
